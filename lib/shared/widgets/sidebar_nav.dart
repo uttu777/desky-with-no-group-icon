@@ -45,13 +45,6 @@ class SidebarNav extends ConsumerWidget {
       svgAsset: 'assets/icons/bottom_home_fill.svg',
     ),
     SidebarNavItemData(
-      keyName: 'bottom_group',
-      defaultTitle: 'Grupos',
-      route: '/groups',
-      fallbackIcon: Icons.group,
-      svgAsset: 'assets/icons/bottom_group_fill.svg',
-    ),
-    SidebarNavItemData(
       keyName: 'bottom_calendar',
       defaultTitle: 'Planner',
       route: '/planner',
