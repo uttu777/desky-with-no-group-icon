@@ -40,7 +40,7 @@ jobs:
         run: flutter pub get
 
       - name: Build Windows Release for Installer (Standalone)
-        run: flutter build windows --release --dart-define=ENABLE_IN_APP_UPDATER=false
+        run: flutter build windows --release --dart-define=ENABLE_IN_APP_UPDATER=false --dart-define=GOOGLE_CLIENT_ID="${{ secrets.GOOGLE_CLIENT_ID }}" --dart-define=GOOGLE_CLIENT_SECRET="${{ secrets.GOOGLE_CLIENT_SECRET }}"
 
       - name: Compile Inno Setup Installer
         run: |
