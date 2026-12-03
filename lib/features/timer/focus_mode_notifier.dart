@@ -60,10 +60,12 @@ class FocusModeNotifier extends StateNotifier<FocusModeState> {
 
     try {
       if (next) {
+        await windowManager.setMinimumSize(const Size(360, 240));
         await windowManager.setSize(const Size(360, 240));
         await windowManager.setAlwaysOnTop(true);
         await windowManager.setResizable(false);
       } else {
+        await windowManager.setMinimumSize(const Size(800, 600));
         await windowManager.setSize(const Size(1280, 800));
         await windowManager.setAlwaysOnTop(false);
         await windowManager.setResizable(true);
@@ -84,13 +86,15 @@ class FocusModeNotifier extends StateNotifier<FocusModeState> {
         if (await windowManager.isMaximized()) {
           await windowManager.unmaximize();
         }
-        final w = (210 * state.studiconScale).clamp(160.0, 440.0);
-        final h = (240 * state.studiconScale).clamp(190.0, 480.0);
+        await windowManager.setMinimumSize(const Size(110, 130));
+        final w = (160 * state.studiconScale).clamp(120.0, 380.0);
+        final h = (185 * state.studiconScale).clamp(140.0, 420.0);
         await windowManager.setResizable(true);
         await windowManager.setSize(Size(w, h));
         await windowManager.setAlwaysOnTop(true);
       } else {
         await windowManager.setAlwaysOnTop(false);
+        await windowManager.setMinimumSize(const Size(800, 600));
         await windowManager.setResizable(true);
         await windowManager.setSize(const Size(1280, 800));
         await windowManager.center();
@@ -99,11 +103,12 @@ class FocusModeNotifier extends StateNotifier<FocusModeState> {
   }
 
   Future<void> setStudiconScale(double newScale) async {
-    final clamped = newScale.clamp(0.75, 1.85);
+    final clamped = newScale.clamp(0.75, 2.2);
     state = state.copyWith(studiconScale: clamped);
     if (state.isStudiconPopup) {
       try {
-        await windowManager.setSize(Size(210 * clamped, 240 * clamped));
+        await windowManager.setMinimumSize(const Size(110, 130));
+        await windowManager.setSize(Size(160 * clamped, 185 * clamped));
       } catch (_) {}
     }
   }
@@ -117,6 +122,7 @@ class FocusModeNotifier extends StateNotifier<FocusModeState> {
     );
     try {
       await windowManager.setFullScreen(false);
+      await windowManager.setMinimumSize(const Size(800, 600));
       await windowManager.setSize(const Size(1280, 800));
       await windowManager.setAlwaysOnTop(false);
       await windowManager.setResizable(true);
