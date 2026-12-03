@@ -6,6 +6,7 @@ import '../../core/localization/app_translation.dart';
 import '../../core/theme/theme_palette.dart';
 import '../../core/window/overlay_window_channel.dart';
 import '../../features/settings/settings_notifier.dart';
+import '../../features/timer/focus_mode_notifier.dart';
 import '../../core/utils/package_helper.dart';
 import '../../features/updates/widgets/update_button.dart';
 
@@ -99,6 +100,10 @@ class _AppTitleBarState extends ConsumerState<AppTitleBar> with WindowListener {
 
   @override
   Widget build(BuildContext context) {
+     if (ref.watch(focusModeProvider.select((s) => s.isStudiconPopup))) {
+   return const SizedBox.shrink();
+ }
+
     final t = ref.watch(appTranslationProvider);
     final palette = context.palette;
 
