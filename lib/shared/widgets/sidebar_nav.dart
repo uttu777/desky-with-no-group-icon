@@ -9,6 +9,7 @@ import '../../features/auth/auth_notifier.dart';
 import '../../data/repositories/notification_repository.dart';
 import '../../features/notifications/widgets/notification_bell.dart';
 import '../../features/timer/timer_notifier.dart';
+import '../../features/timer/focus_mode_notifier.dart';
 import '../../core/cdn/cdn_resolver.dart';
 import 'studicon_avatar.dart';
 
@@ -167,6 +168,18 @@ class SidebarNav extends ConsumerWidget {
                     ],
                   ),
                 ),
+                             IconButton(
+               tooltip: 'Pop-out Studicon',
+               icon: Icon(
+                 Icons.picture_in_picture_alt_rounded,
+                 size: 18,
+                 color: palette.textSecondary,
+               ),
+               onPressed: () => ref
+                   .read(focusModeProvider.notifier)
+                   .toggleStudiconPopup(),
+             ),
+
               ],
             ),
           ),
